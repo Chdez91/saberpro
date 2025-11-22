@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados por Asignatura - Saber TyT</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR ESTUDIANTE -->
+        <nav class="col-md-2 sidebar p-3">
+            <h4 class="mb-4">🎓 Mi Panel</h4>
+            
+            <div class="nav flex-column">
+                <a th:href="@{/estudiante/dashboard}">📊 Dashboard</a>
+                <a th:href="@{/estudiante/identificacion}">🆔 Identificación</a>
+                <a th:href="@{/estudiante/resultado-global}">🎯 Resultado Global</a>
+                <a th:href="@{/estudiante/resultados-asignaturas}" class="active">📚 Resultados por Asignatura</a>
+                <a th:href="@{/estudiante/beneficio}">🎁 Mi Beneficio</a>
+                <a th:href="@{/estudiante/comparacion}">📈 Comparación</a>
+                <hr class="bg-white my-3">
+                <a th:href="@{/logout}" class="text-danger">🚪 Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="col-md-10 p-4">
+            
+            <!-- BREADCRUMB -->
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/estudiante/dashboard}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Resultados por Asignatura</li>
+                </ol>
+            </nav>
+
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2>📚 Mis Resultados por Asignatura</h2>
+                <p class="text-muted">Puntajes detallados en cada competencia evaluada</p>
+            </div>
+
+            <!-- COMPETENCIAS BÁSICAS -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-primary">
+                    <h5 class="mb-0 text-dark">📖 Competencias Básicas</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        
+                        <!-- Comunicación Escrita -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-primary shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">✏️</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Comunicación Escrita</h6>
+                                    <h1 class="display-3 mb-2" style="color: #7B68A0;" th:text="${estudiante.comunicacionEscrita}">128</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.comunicacionEscritaNivel}">Nivel 2</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #E0BBE4, #B4D7E8);"
+                                             th:style="'width: ' + (${estudiante.comunicacionEscrita} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Razonamiento Cuantitativo -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-success shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">🔢</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Razonamiento Cuantitativo</h6>
+                                    <h1 class="display-3 mb-2" style="color: #5A9A5A;" th:text="${estudiante.razonamientoCuantitativo}">182</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.razonamientoCuantitativoNivel}">Nivel 3</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #C1E1C1, #D4F1F4);"
+                                             th:style="'width: ' + (${estudiante.razonamientoCuantitativo} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lectura Crítica -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-warning shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">📖</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Lectura Crítica</h6>
+                                    <h1 class="display-3 mb-2" style="color: #A89932;" th:text="${estudiante.lecturaCritica}">202</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.lecturaCriticaNivel}">Nivel 4</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #FFF9C4, #FFD8BE);"
+                                             th:style="'width: ' + (${estudiante.lecturaCritica} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Competencias Ciudadanas -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-info shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">🏛️</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Competencias Ciudadanas</h6>
+                                    <h1 class="display-3 mb-2" style="color: #5A8AAD;" th:text="${estudiante.competenciasCiudadanas}">206</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.competenciasCiudadanasNivel}">Nivel 4</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #B4D7E8, #D4F1F4);"
+                                             th:style="'width: ' + (${estudiante.competenciasCiudadanas} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPETENCIAS ESPECÍFICAS -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-success">
+                    <h5 class="mb-0 text-dark">💻 Competencias Específicas</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        
+                        <!-- Inglés -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-primary shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">🌐</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Inglés</h6>
+                                    <h1 class="display-3 mb-2" style="color: #7B68A0;" th:text="${estudiante.ingles}">183</h1>
+                                    <span class="badge bg-primary fs-6 px-3 py-2" th:text="${estudiante.nivelIngles}">B1</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #E6E6FA, #E0BBE4);"
+                                             th:style="'width: ' + (${estudiante.ingles} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulación de Proyectos -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-danger shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">📝</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Formulación Proyectos</h6>
+                                    <h1 class="display-3 mb-2" style="color: #D4727A;" th:text="${estudiante.formulacionProyectos}">185</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.formulacionProyectosNivel}">Nivel 3</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #FFD1DC, #FFD8BE);"
+                                             th:style="'width: ' + (${estudiante.formulacionProyectos} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pensamiento Científico -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-warning shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">🔬</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Pensamiento Científico</h6>
+                                    <h1 class="display-3 mb-2" style="color: #C4A35A;" th:text="${estudiante.pensamientoCientifico}">160</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.pensamientoCientificoNivel}">Nivel 3</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #FFD8BE, #FFF9C4);"
+                                             th:style="'width: ' + (${estudiante.pensamientoCientifico} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diseño de Software -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card h-100 border-success shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <span style="font-size: 3rem;">💻</span>
+                                    </div>
+                                    <h6 class="text-muted mb-3">Diseño de Software</h6>
+                                    <h1 class="display-3 mb-2" style="color: #5A9A5A;" th:text="${estudiante.disenoSoftware}">197</h1>
+                                    <span class="badge bg-secondary fs-6 px-3 py-2" th:text="${estudiante.disenoSoftwareNivel}">Nivel 4</span>
+                                    <div class="progress mt-3" style="height: 15px;">
+                                        <div class="progress-bar" style="background: linear-gradient(90deg, #D4F1F4, #C1E1C1);"
+                                             th:style="'width: ' + (${estudiante.disenoSoftware} * 100.0 / 250) + '%;'">
+                                        </div>
+                                    </div>
+                                    <p class="text-muted mt-2 mb-0">
+                                        <small>de 250 puntos</small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRÁFICO DE RENDIMIENTO -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-dark">
+                    <h5 class="mb-0 text-dark">📊 Gráfico de Rendimiento por Competencia</h5>
+                </div>
+                <div class="card-body bg-light">
+                    <canvas id="chartRendimiento" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+
+            <!-- TABLA RESUMEN -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-info">
+                    <h5 class="mb-0 text-dark">📋 Resumen de Resultados</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Competencia</th>
+                                    <th class="text-center">Puntaje</th>
+                                    <th class="text-center">Nivel</th>
+                                    <th>Progreso</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>✏️ Comunicación Escrita</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary fs-6" th:text="${estudiante.comunicacionEscrita}">128</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.comunicacionEscritaNivel}">Nivel 2</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #E0BBE4, #B4D7E8);"
+                                                 th:style="'width: ' + (${estudiante.comunicacionEscrita} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.comunicacionEscrita * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>🔢 Razonamiento Cuantitativo</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success fs-6" th:text="${estudiante.razonamientoCuantitativo}">182</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.razonamientoCuantitativoNivel}">Nivel 3</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #C1E1C1, #D4F1F4);"
+                                                 th:style="'width: ' + (${estudiante.razonamientoCuantitativo} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.razonamientoCuantitativo * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📖 Lectura Crítica</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-warning fs-6" th:text="${estudiante.lecturaCritica}">202</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.lecturaCriticaNivel}">Nivel 4</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #FFF9C4, #FFD8BE);"
+                                                 th:style="'width: ' + (${estudiante.lecturaCritica} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.lecturaCritica * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>🏛️ Competencias Ciudadanas</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info fs-6" th:text="${estudiante.competenciasCiudadanas}">206</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.competenciasCiudadanasNivel}">Nivel 4</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #B4D7E8, #D4F1F4);"
+                                                 th:style="'width: ' + (${estudiante.competenciasCiudadanas} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.competenciasCiudadanas * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td colspan="4"><strong>Competencias Específicas</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>🌐 Inglés</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary fs-6" th:text="${estudiante.ingles}">183</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary" th:text="${estudiante.nivelIngles}">B1</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #E6E6FA, #E0BBE4);"
+                                                 th:style="'width: ' + (${estudiante.ingles} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.ingles * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📝 Formulación Proyectos</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-danger fs-6" th:text="${estudiante.formulacionProyectos}">185</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.formulacionProyectosNivel}">Nivel 3</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #FFD1DC, #FFD8BE);"
+                                                 th:style="'width: ' + (${estudiante.formulacionProyectos} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.formulacionProyectos * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>🔬 Pensamiento Científico</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-warning fs-6" th:text="${estudiante.pensamientoCientifico}">160</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.pensamientoCientificoNivel}">Nivel 3</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #FFD8BE, #FFF9C4);"
+                                                 th:style="'width: ' + (${estudiante.pensamientoCientifico} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.pensamientoCientifico * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>💻 Diseño de Software</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success fs-6" th:text="${estudiante.disenoSoftware}">197</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary" th:text="${estudiante.disenoSoftwareNivel}">Nivel 4</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #D4F1F4, #C1E1C1);"
+                                                 th:style="'width: ' + (${estudiante.disenoSoftware} * 100.0 / 250) + '%;'"
+                                                 th:text="${#numbers.formatDecimal(estudiante.disenoSoftware * 100.0 / 250, 0, 1)} + '%'">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÓN REGRESAR -->
+            <div class="text-center">
+                <a th:href="@{/estudiante/dashboard}" class="btn btn-primary btn-lg">
+                    ← Volver
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    const ctx = document.getElementById('chartRendimiento');
+    
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
+                'Comunicación\nEscrita', 
+                'Razonamiento\nCuantitativo', 
+                'Lectura\nCrítica', 
+                'Competencias\nCiudadanas', 
+                'Inglés', 
+                'Formulación\nProyectos', 
+                'Pensamiento\nCientífico', 
+                'Diseño\nSoftware'
+            ],
+            datasets: [{
+                label: 'Mi Puntaje',
+                data: [
+                    /*[[${estudiante.comunicacionEscrita}]]*/ 128,
+                    /*[[${estudiante.razonamientoCuantitativo}]]*/ 182,
+                    /*[[${estudiante.lecturaCritica}]]*/ 202,
+                    /*[[${estudiante.competenciasCiudadanas}]]*/ 206,
+                    /*[[${estudiante.ingles}]]*/ 183,
+                    /*[[${estudiante.formulacionProyectos}]]*/ 185,
+                    /*[[${estudiante.pensamientoCientifico}]]*/ 160,
+                    /*[[${estudiante.disenoSoftware}]]*/ 197
+                ],
+                backgroundColor: [
+                    'rgba(224, 187, 228, 0.8)',  /* Pastel Purple */
+                    'rgba(193, 225, 193, 0.8)',  /* Pastel Green */
+                    'rgba(255, 249, 196, 0.8)',  /* Pastel Yellow */
+                    'rgba(180, 215, 232, 0.8)',  /* Pastel Blue */
+                    'rgba(230, 230, 250, 0.8)',  /* Pastel Lavender */
+                    'rgba(255, 209, 220, 0.8)',  /* Pastel Pink */
+                    'rgba(255, 216, 190, 0.8)',  /* Pastel Peach */
+                    'rgba(212, 241, 244, 0.8)'   /* Pastel Mint */
+                ],
+                borderColor: [
+                    'rgba(224, 187, 228, 1)',
+                    'rgba(193, 225, 193, 1)',
+                    'rgba(255, 249, 196, 1)',
+                    'rgba(180, 215, 232, 1)',
+                    'rgba(230, 230, 250, 1)',
+                    'rgba(255, 209, 220, 1)',
+                    'rgba(255, 216, 190, 1)',
+                    'rgba(212, 241, 244, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 250,
+                    ticks: {
+                        stepSize: 50,
+                        font: {
+                            size: 12
+                        }
+                    }
+                },
+                x: {
+                    ticks: {
+                        font: {
+                            size: 11
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Mis Puntajes por Competencia (Escala 0-250)',
+                    font: {
+                        size: 16,
+                        weight: 'bold'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<style>
+    .sidebar a.active {
+        background: linear-gradient(135deg, #E0BBE4, #FFD1DC);
+        color: #000;
+        font-weight: bold;
+    }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\AdminController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\AdminEstudianteController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\ConfiguracionController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\DashboardController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\EstadisticasController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\EstudianteDashboardController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\LoginController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\ProcesosController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\controllers\UsuarioController.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\models\Estudiante.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\models\Incentivo.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\models\Usuario.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\repositories\EstudianteRepository.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\repositories\UsuarioRepository.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\SaberproApplication.java
+F:\UNIVERSIDAD\etica\saberpro_eclipse\saberpro_eclipse\src\main\java\com\saberpro\app\services\DataLoader.java

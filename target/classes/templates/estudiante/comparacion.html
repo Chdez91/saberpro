@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparación con Otros - Saber TyT</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR ESTUDIANTE -->
+        <nav class="col-md-2 sidebar p-3">
+            <h4 class="mb-4">🎓 Mi Panel</h4>
+            
+            <div class="nav flex-column">
+                <a th:href="@{/estudiante/dashboard}">📊 Dashboard</a>
+                <a th:href="@{/estudiante/identificacion}">🆔 Identificación</a>
+                <a th:href="@{/estudiante/resultado-global}">🎯 Resultado Global</a>
+                <a th:href="@{/estudiante/resultados-asignaturas}">📚 Resultados por Asignatura</a>
+                <a th:href="@{/estudiante/beneficio}">🎁 Mi Beneficio</a>
+                <a th:href="@{/estudiante/comparacion}" class="active">📈 Comparación</a>
+                <hr class="bg-white my-3">
+                <a th:href="@{/logout}" class="text-danger">🚪 Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="col-md-10 p-4">
+            
+            <!-- BREADCRUMB -->
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a th:href="@{/estudiante/dashboard}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Comparación</li>
+                </ol>
+            </nav>
+
+            <!-- HEADER -->
+            <div class="mb-4">
+                <h2>📈 Comparación con Otros Estudiantes</h2>
+                <p class="text-muted">Análisis de tu posición relativa con tu semestre</p>
+            </div>
+			
+			<!-- ALERTA PARA ESTUDIANTES ANULADOS -->
+			<div th:if="${estudiante.estado == 'ANULADO'}" class="alert alert-dark alert-dismissible fade show mb-4" role="alert">
+			    <h4 class="alert-heading">🚫 Prueba Anulada</h4>
+			    <hr>
+			    <p class="mb-0">
+			        <strong>Tu prueba fue anulada por el ICFES.</strong> No puedes ser comparado con otros estudiantes 
+			        porque tus resultados no son válidos. Todos los valores mostrados están en cero.
+			    </p>
+			    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+
+            <!-- MI POSICIÓN -->
+            <div class="card shadow-lg mb-4 border-primary" style="border-width: 3px;">
+                <div class="card-header bg-primary">
+                    <h5 class="mb-0 text-dark">🏆 Ranking</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="card stat-card stat-card-purple p-4">
+                                <div class="mb-2">
+                                    <span style="font-size: 2.5rem;">🥇</span>
+                                </div>
+                                <small>Mi Posición</small>
+                                <h1>#<span th:text="${posicion}">5</span></h1>
+                                <small>de <span th:text="${totalEstudiantes}">34</span> estudiantes</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card stat-card-blue p-4">
+                                <div class="mb-2">
+                                    <span style="font-size: 2.5rem;">📊</span>
+                                </div>
+                                <small>Percentil</small>
+                                <h1><span th:text="${percentilTexto}">85.3</span>%</h1>
+                                <small>Superaste al <span th:text="${percentilTexto}">85.3</span>%</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card stat-card-green p-4">
+                                <div class="mb-2">
+                                    <span style="font-size: 2.5rem;">👥</span>
+                                </div>
+                                <small>Por Debajo de Ti</small>
+                                <h1 th:text="${menoresPuntajes}">29</h1>
+                                <small>estudiantes</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card stat-card stat-card-pink p-4">
+                                <div class="mb-2">
+                                    <span style="font-size: 2.5rem;">🎯</span>
+                                </div>
+                                <small>Por Encima de Ti</small>
+                                <h1 th:text="${mejoresPuntajes}">4</h1>
+                                <small>estudiantes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+			<!-- DISTRIBUCIÓN VISUAL -->
+			<div class="card shadow-lg mb-4">
+			    <div class="card-header bg-success">
+			        <h5 class="mb-0 text-dark">📊 Ranking</h5>
+			    </div>
+			    <div class="card-body">
+			        <h6 class="mb-3 text-center">Tu Posición </h6>
+			        
+			        <!-- Mensaje especial para estudiantes anulados -->
+			        <div th:if="${estudiante.estado == 'ANULADO'}" class="alert alert-secondary text-center">
+			            <p class="mb-0">No hay datos de comparación disponibles para pruebas anuladas.</p>
+			        </div>
+			        
+			        <!-- Barra de progreso (solo para estudiantes activos) -->
+			        <div th:unless="${estudiante.estado == 'ANULADO'}">
+			            <div class="progress" style="height: 50px; font-size: 1.1rem;">
+			                <div class="progress-bar bg-danger d-flex align-items-center justify-content-center" 
+			                     th:style="'width: ' + (${totalEstudiantes} > 0 ? (${mejoresPuntajes} * 100.0 / ${totalEstudiantes}) : 0) + '%;'"
+			                     th:text="${mejoresPuntajes} > 0 ? (${mejoresPuntajes} + ' mejores que tú') : ''">
+			                </div>
+			                <div class="progress-bar d-flex align-items-center justify-content-center fw-bold" 
+			                     style="width: 3%; background: linear-gradient(90deg, #E0BBE4, #FFD1DC) !important; color: #000 !important;">
+			                    Tú
+			                </div>
+			                <div class="progress-bar d-flex align-items-center justify-content-center" 
+			                     style="background: linear-gradient(90deg, #B4D7E8, #C1E1C1);"
+			                     th:style="'width: ' + (${totalEstudiantes} > 0 ? (${menoresPuntajes} * 100.0 / ${totalEstudiantes}) : 0) + '%;'"
+			                     th:text="${menoresPuntajes} > 0 ? (${menoresPuntajes} + ' por debajo tuyo') : ''">
+			                </div>
+			            </div>
+			            <div class="text-center mt-4">
+			                <p class="lead mb-2">
+			                    Estás en el <strong>percentil <span th:text="${percentilTexto}">85.3</span>%</strong>
+			                </p>
+			                <p class="text-muted">
+			                    Esto significa que superaste al <strong><span th:text="${percentilTexto}">85.3</span>%</strong> 
+			                    de los estudiantes que presentaron la prueba
+			                </p>
+			            </div>
+			        </div>
+			    </div>
+			</div>
+
+            <!-- COMPARACIÓN DE PUNTAJES -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0 text-dark">📈 Comparación Puntajes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Referencia</th>
+                                    <th class="text-center">Puntaje</th>
+                                    <th class="text-center">Diferencia</th>
+                                    <th>Visualización</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-success">
+                                    <td><strong>🏆 Puntaje Máximo del Semestre</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success fs-5" th:text="${maximo}">200</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-danger" 
+                                              th:text="'-' + ${#numbers.formatDecimal(maximo - estudiante.puntajeSaberPro, 0, 0)}">
+                                            -5
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 30px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #C1E1C1, #D4F1F4);"
+                                                 th:style="'width: ' + (${maximo} * 100.0 / 200) + '%;'"
+                                                 th:text="${maximo}">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="table-primary fw-bold">
+                                    <td><strong>🎯 MI PUNTAJE</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary fs-5" th:text="${estudiante.puntajeSaberPro}">195</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-info">REFERENCIA</span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 30px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #E0BBE4, #B4D7E8);"
+                                                 th:style="'width: ' + (${estudiante.puntajeSaberPro} * 100.0 / 200) + '%;'"
+                                                 th:text="${estudiante.puntajeSaberPro}">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📊 Promedio del Semestre</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary fs-5" th:text="${promedioTexto}">137.8</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge" 
+                                              th:classappend="${estudiante.puntajeSaberPro >= promedioInt} ? 'bg-success' : 'bg-danger'"
+                                              th:text="${estudiante.puntajeSaberPro >= promedioInt} ? '+' + ${#numbers.formatDecimal(estudiante.puntajeSaberPro - promedioInt, 0, 0)} : ${#numbers.formatDecimal(estudiante.puntajeSaberPro - promedioInt, 0, 0)}">
+                                            +57.2
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 30px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #FFF9C4, #FFD8BE);"
+                                                 th:style="'width: ' + (${promedioInt} * 100.0 / 200) + '%;'"
+                                                 th:text="${promedioTexto}">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="table-danger">
+                                    <td><strong>📉 Puntaje Mínimo del Semestre</strong></td>
+                                    <td class="text-center">
+                                        <span class="badge bg-danger fs-5" th:text="${minimo}">96</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success" 
+                                              th:text="'+' + ${#numbers.formatDecimal(estudiante.puntajeSaberPro - minimo, 0, 0)}">
+                                            +99
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 30px;">
+                                            <div class="progress-bar" style="background: linear-gradient(90deg, #FFD1DC, #FFCDD2);"
+                                                 th:style="'width: ' + (${minimo} * 100.0 / 200) + '%;'"
+                                                 th:text="${minimo}">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRÁFICO COMPARATIVO -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-info">
+                    <h5 class="mb-0 text-dark">📊 Gráfico Comparativo de Puntajes</h5>
+                </div>
+                <div class="card-body bg-light">
+                    <canvas id="chartComparativo" style="max-height: 350px;"></canvas>
+                </div>
+            </div>
+
+            <!-- INTERPRETACIÓN DEL RESULTADO -->
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-dark">
+                    <h5 class="mb-0 text-dark">💡 Interpretación de tu Posición</h5>
+                </div>
+                <div class="card-body">
+                    <div th:if="${percentil >= 90}" class="alert alert-success">
+                        <h5 class="alert-heading">🌟 ¡Excelente Posición!</h5>
+                        <hr>
+                        <p>Tu puntaje te ubica en el <strong>top 10%</strong> del grupo. Este es un logro excepcional que demuestra:</p>
+                        <ul class="mb-0">
+                            <li>Dominio sobresaliente de las competencias evaluadas</li>
+                            <li>Preparación académica superior al promedio</li>
+                            <li>Alto nivel de desarrollo en habilidades críticas</li>
+                            <li>Capacidad competitiva a nivel profesional</li>
+                        </ul>
+                    </div>
+
+                    <div th:if="${percentil >= 75 && percentil < 90}" class="alert alert-primary">
+                        <h5 class="alert-heading">⭐ ¡Muy Buena Posición!</h5>
+                        <hr>
+                        <p>Tu puntaje te ubica en el <strong>cuartil superior</strong> del grupo. Esto indica:</p>
+                        <ul class="mb-0">
+                            <li>Desempeño notable por encima del promedio</li>
+                            <li>Buen dominio de las competencias evaluadas</li>
+                            <li>Preparación académica sólida</li>
+                            <li>Posición competitiva dentro del grupo</li>
+                        </ul>
+                    </div>
+
+                    <div th:if="${percentil >= 50 && percentil < 75}" class="alert alert-info">
+                        <h5 class="alert-heading">✅ Posición Media-Alta</h5>
+                        <hr>
+                        <p>Tu puntaje te ubica <strong>por encima de la mitad</strong> del grupo. Esto significa:</p>
+                        <ul class="mb-0">
+                            <li>Desempeño satisfactorio en las competencias</li>
+                            <li>Estás por encima del promedio del grupo</li>
+                            <li>Hay áreas de oportunidad para mejorar</li>
+                            <li>Posición favorable en el ranking general</li>
+                        </ul>
+                    </div>
+
+                    <div th:if="${percentil >= 25 && percentil < 50}" class="alert alert-warning">
+                        <h5 class="alert-heading">📊 Posición Media</h5>
+                        <hr>
+                        <p>Tu puntaje te ubica en la <strong>mitad inferior</strong> del grupo. Considera:</p>
+                        <ul class="mb-0">
+                            <li>Hay espacio significativo para mejorar</li>
+                            <li>Identifica las áreas donde obtuviste menor puntaje</li>
+                            <li>Busca apoyo académico en competencias específicas</li>
+                            <li>Prepárate mejor para futuras evaluaciones</li>
+                        </ul>
+                    </div>
+
+                    <div th:if="${percentil < 25}" class="alert alert-secondary">
+                        <h5 class="alert-heading">📌 Área de Mejora</h5>
+                        <hr>
+                        <p>Tu puntaje te ubica en el <strong>cuartil inferior</strong> del grupo. Recomendaciones:</p>
+                        <ul class="mb-0">
+                            <li>Refuerza tus conocimientos en las competencias básicas</li>
+                            <li>Solicita orientación académica personalizada</li>
+                            <li>Participa en cursos de nivelación disponibles</li>
+                            <li>Dedica más tiempo a la preparación</li>
+                        </ul>
+                    </div>
+
+                    <div class="card bg-light mt-4">
+                        <div class="card-body">
+                            <h6 class="mb-3"><strong>📈 Estadísticas de tu Rendimiento:</strong></h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">✔ Posición: <strong>#<span th:text="${posicion}">5</span> de <span th:text="${totalEstudiantes}">34</span></strong></li>
+                                        <li class="mb-2">✔ Percentil: <strong><span th:text="${percentilTexto}">85.3</span>%</strong></li>
+                                        <li>✔ Por encima del promedio: 
+                                            <strong th:if="${estudiante.puntajeSaberPro >= promedioInt}">Sí</strong>
+                                            <strong th:unless="${estudiante.puntajeSaberPro >= promedioInt}">NO</strong>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">✔ Diferencia con el máximo: <strong th:text="${maximo - estudiante.puntajeSaberPro}">5</strong> puntos</li>
+                                        <li class="mb-2">✔ Diferencia con el promedio: <strong th:text="${#numbers.formatDecimal(estudiante.puntajeSaberPro - promedioInt, 0, 1)}">+57.2</strong> puntos</li>
+                                        <li>✔ Diferencia con el mínimo: <strong th:text="${estudiante.puntajeSaberPro - minimo}">99</strong> puntos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÓN REGRESAR -->
+            <div class="text-center">
+                <a th:href="@{/estudiante/dashboard}" class="btn btn-primary btn-lg">
+                    ← Volver 
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    const ctx = document.getElementById('chartComparativo');
+    
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Puntaje\nMínimo', 'Promedio\nGrupo', 'TU\nPUNTAJE', 'Puntaje\nMáximo'],
+            datasets: [{
+                label: 'Puntajes',
+				data: [
+				    [[${minimo}]],
+				    [[${promedioInt}]],
+				    [[${estudiante.puntajeSaberPro}]],
+				    [[${maximo}]]
+				],
+                backgroundColor: [
+                    'rgba(255, 209, 220, 0.8)',  /* Pastel Pink */
+                    'rgba(255, 249, 196, 0.8)',  /* Pastel Yellow */
+                    'rgba(224, 187, 228, 0.9)',  /* Pastel Purple */
+                    'rgba(193, 225, 193, 0.8)'   /* Pastel Green */
+                ],
+                borderColor: [
+                    'rgba(255, 209, 220, 1)',
+                    'rgba(255, 249, 196, 1)',
+                    'rgba(224, 187, 228, 1)',
+                    'rgba(193, 225, 193, 1)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 200,
+                    ticks: {
+                        stepSize: 40,
+                        font: {
+                            size: 12
+                        }
+                    }
+                },
+                x: {
+                    ticks: {
+                        font: {
+                            size: 12,
+                            weight: 'bold'
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Comparación de Puntajes - Escala 0-200',
+                    font: {
+                        size: 16,
+                        weight: 'bold'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<style>
+    .sidebar a.active {
+        background: linear-gradient(135deg, #E0BBE4, #FFD1DC);
+        color: #000;
+        font-weight: bold;
+    }
+</style>
+
+</body>
+</html>
